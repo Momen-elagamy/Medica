@@ -1,0 +1,33 @@
+{
+  "name": "medical-booking-system",
+  "version": "1.0.0",
+  "description": "A modern, multilingual Django-based medical appointment booking system",
+  "scripts": {
+    "dev": "tailwindcss -i ./static/css/app.css -o ./static/css/tailwind.css --watch",
+    "build": "tailwindcss -i ./static/css/app.css -o ./static/css/tailwind.css --minify",
+    "lint": "eslint static/js/",
+    "format": "prettier --write static/js/ static/css/",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/forms": "^0.5.7",
+    "@tailwindcss/typography": "^0.5.10",
+    "autoprefixer": "^10.4.16",
+    "eslint": "^8.55.0",
+    "jest": "^29.7.0",
+    "postcss": "^8.4.32",
+    "prettier": "^3.1.1",
+    "tailwindcss": "^3.3.6"
+  },
+  "keywords": [
+    "django",
+    "medical",
+    "booking",
+    "hospital",
+    "doctor",
+    "appointment"
+  ],
+  "author": "Medical Booking Team",
+  "license": "MIT"
+} 

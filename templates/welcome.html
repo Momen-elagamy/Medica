@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Welcome to MediCare" %}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-medical-blue/5 to-medical-green/5 dark:from-dark-blue/10 dark:to-dark-green/10">
+    <!-- Hero Section -->
+    <section class="relative py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
+                    {% trans "Welcome to" %} 
+                    <span class="bg-clip-text text-transparent bg-gradient-to-r from-medical-blue to-medical-green dark:from-dark-blue dark:to-dark-green">
+                        {% trans "MediCare" %}
+                    </span>
+                </h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
+                    {% trans "Your trusted platform for booking medical appointments with the best doctors and hospitals." %}
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="{% url 'hospitals:hospital_list' %}" class="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-gradient-to-r from-medical-blue to-medical-green hover:from-medical-blue/90 hover:to-medical-green/90 dark:from-dark-blue dark:to-dark-green dark:hover:from-dark-blue/90 dark:hover:to-dark-green/90 text-white font-semibold transition-all duration-300 hover:scale-105 shadow-lg">
+                        <i class="fas fa-hospital mr-2"></i>
+                        {% trans "Find Hospitals" %}
+                    </a>
+                    <a href="{% url 'account_login' %}" class="inline-flex items-center justify-center px-8 py-4 rounded-xl border-2 border-medical-blue dark:border-dark-blue text-medical-blue dark:text-dark-blue hover:bg-medical-blue hover:text-white dark:hover:bg-dark-blue dark:hover:text-white font-semibold transition-all duration-300">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        {% trans "Login" %}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-12">
+                {% trans "Why Choose MediCare?" %}
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-medical-blue to-medical-green dark:from-dark-blue dark:to-dark-green flex items-center justify-center">
+                        <i class="fas fa-user-md text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        {% trans "Expert Doctors" %}
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        {% trans "Connect with qualified and experienced medical professionals." %}
+                    </p>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-medical-blue to-medical-green dark:from-dark-blue dark:to-dark-green flex items-center justify-center">
+                        <i class="fas fa-calendar-check text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        {% trans "Easy Booking" %}
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        {% trans "Book appointments quickly and easily with just a few clicks." %}
+                    </p>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl transition-all duration-300">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-medical-blue to-medical-green dark:from-dark-blue dark:to-dark-green flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        {% trans "Secure & Private" %}
+                    </h3>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        {% trans "Your health information is protected with the highest security standards." %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %} 

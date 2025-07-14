@@ -1,0 +1,34 @@
+{% load i18n %}
+
+{% comment %}
+Button component with variants and sizes
+Usage: {% include 'partials/components/button.html' with text="Click me" variant="primary" size="md" %}
+Variants: primary, secondary, success, danger, outline
+Sizes: sm, md, lg
+{% endcomment %}
+
+<{{ tag|default:"button" }} 
+  class="btn btn-{{ variant|default:'primary' }}{% if size != 'md' %} btn-{{ size|default:'md' }}{% endif %}{% if class %} {{ class }}{% endif %}"
+  {% if type %}type="{{ type }}"{% endif %}
+  {% if id %}id="{{ id }}"{% endif %}
+  {% if disabled %}disabled aria-disabled="true"{% endif %}
+  role="button"
+  aria-label="{% if text %}{{ text }}{% else %}{% trans 'Button' %}{% endif %}"
+  tabindex="0"
+  style="outline: none; border: 2px solid transparent;"
+  {% for attr, value in attrs.items %}{{ attr }}="{{ value }}" {% endfor %}
+>
+  {% if icon_left %}
+    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+      {{ icon_left|safe }}
+    </svg>
+  {% endif %}
+  
+  {% if text %}{{ text }}{% else %}{% trans "Button" %}{% endif %}
+  
+  {% if icon_right %}
+    <svg class="w-4 h-4 ml-2" fill="currentColor" viewBox="0 0 20 20">
+      {{ icon_right|safe }}
+    </svg>
+  {% endif %}
+</{{ tag|default:"button" }}> 

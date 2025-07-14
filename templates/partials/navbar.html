@@ -1,0 +1,136 @@
+{% load i18n %}
+
+<nav class="nav" role="navigation" aria-label="Main Navigation">
+    <div class="container">
+        <div class="nav-container">
+            <!-- Logo/Brand -->
+            <a href="{% url 'welcome' %}" class="nav-brand" aria-label="Home">
+                {% trans "Medical Booking" %}
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="nav-menu mobile-hidden">
+                <!-- Main Pages -->
+                <a href="{% url 'hospitals:hospital_list' %}" class="nav-link" aria-label="Hospitals">
+                    {% trans "Hospitals" %}
+                </a>
+                <a href="{% url 'doctors:doctor_list' %}" class="nav-link" aria-label="Doctors">
+                    {% trans "Doctors" %}
+                </a>
+                
+                {% if user.is_authenticated %}
+                <!-- User Specific Pages -->
+                <a href="{% url 'users:profile' %}" class="nav-link" aria-label="Profile">
+                    {% trans "Profile" %}
+                </a>
+                <a href="{% url 'doctors:my_appointments' %}" class="nav-link" aria-label="My Appointments">
+                    {% trans "My Appointments" %}
+                </a>
+                <a href="{% url 'payments:payment_history' %}" class="nav-link" aria-label="Payment History">
+                    {% trans "Payment History" %}
+                </a>
+                <a href="{% url 'notifications:notification_list' %}" class="nav-link" aria-label="Notifications">
+                    {% trans "Notifications" %}
+                </a>
+                <a href="{% url 'users:medical_files' %}" class="nav-link" aria-label="Medical Files">
+                    {% trans "Medical Files" %}
+                </a>
+                <a href="{% url 'users:settings' %}" class="nav-link" aria-label="Settings">
+                    {% trans "Settings" %}
+                </a>
+                <a href="{% url 'users:support_tickets' %}" class="nav-link" aria-label="Support">
+                    {% trans "Support" %}
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- Right side controls -->
+            <div class="flex items-center gap-4">
+                <!-- Language Toggle -->
+                <button id="languageToggle" class="btn btn-outline btn-sm">
+                    <span class="en-text">العربية</span>
+                    <span class="ar-text hidden">English</span>
+                </button>
+
+                <!-- Dark Mode Toggle -->
+                <button id="darkModeToggle" class="btn btn-outline btn-sm">
+                    <svg class="w-5 h-5 dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                    <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path>
+                    </svg>
+                </button>
+
+                <!-- User Menu -->
+                {% if user.is_authenticated %}
+                <div class="relative">
+                    <button id="userMenuButton" class="btn btn-outline btn-sm">
+                        <span>{{ user.email }}</span>
+                        <svg class="ml-2 h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                        </svg>
+                    </button>
+                    <div id="userMenu" class="hidden absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 z-50">
+                        <!-- Profile & Account -->
+                        <a href="{% url 'users:profile' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-user mr-2"></i>{% trans "Profile" %}
+                        </a>
+                        <a href="{% url 'users:account_update' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-edit mr-2"></i>{% trans "Edit Profile" %}
+                        </a>
+                        
+                        <!-- Appointments -->
+                        <a href="{% url 'doctors:my_appointments' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-calendar mr-2"></i>{% trans "My Appointments" %}
+                        </a>
+                        
+                        <!-- Medical Files -->
+                        <a href="{% url 'users:medical_files' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-file-medical mr-2"></i>{% trans "Medical Files" %}
+                        </a>
+                        
+                        <!-- Payments -->
+                        <a href="{% url 'payments:payment_history' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-credit-card mr-2"></i>{% trans "Payment History" %}
+                        </a>
+                        
+                        <!-- Notifications -->
+                        <a href="{% url 'notifications:notification_list' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-bell mr-2"></i>{% trans "Notifications" %}
+                        </a>
+                        
+                        <!-- Settings -->
+                        <a href="{% url 'users:settings' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-cog mr-2"></i>{% trans "Settings" %}
+                        </a>
+                        <a href="{% url 'users:email_settings' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-envelope mr-2"></i>{% trans "Email Settings" %}
+                        </a>
+                        
+                        <!-- Support -->
+                        <a href="{% url 'users:support_tickets' %}" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-headset mr-2"></i>{% trans "Support" %}
+                        </a>
+                        
+                        <!-- Divider -->
+                        <hr class="my-1 border-gray-200 dark:border-gray-600">
+                        
+                        <!-- Logout -->
+                        <a href="{% url 'account_logout' %}" class="block px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20">
+                            <i class="fas fa-sign-out-alt mr-2"></i>{% trans "Logout" %}
+                        </a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="{% url 'authentication:login' %}" class="nav-link" aria-label="Login">
+                    {% trans "Login" %}
+                </a>
+                <a href="{% url 'account_signup' %}" class="btn btn-primary" aria-label="Register">
+                    {% trans "Register" %}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav> 
