@@ -1,5 +1,7 @@
 # Medica
 
+> **Live demo:** <https://medica-demo-roan.vercel.app>
+
 Work in progress: a multilingual (English and Arabic) medical appointment booking system built with Django.
 
 > **Repository status:** this repository does not contain the runnable Django project. There is no `manage.py`, settings module or models. The `doctor_booking_system/` entry is an empty submodule pointer, so the main project source was not pushed here. Because of that, none of the features below can be verified from this repository, and the project cannot be run or tested from it.
