@@ -14,6 +14,10 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize theme with transition prevention
     function initTheme() {
+        // This build uses #darkModeToggle / #languageToggle (initialised further
+        // down). The legacy block needs #themeToggle; without this guard the
+        // first call threw and every handler below it never attached.
+        if (!themeToggle) return;
         // Prevent transition flash on page load
         body.style.transition = 'none';
         const isDark = savedTheme === 'dark';
@@ -27,6 +31,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Update theme UI with loading state
     function updateThemeUI(isDark) {
+        if (!themeToggle) return;
         const moonIcon = themeToggle.querySelector('.moon-icon');
         const sunIcon = themeToggle.querySelector('.sun-icon');
         const themeText = themeToggle.querySelector('.theme-text');
@@ -51,6 +56,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize language with error handling
     function initLanguage() {
+        // The server renders the language and direction for this build; the
+        // legacy preference swap only applies when the legacy toggle exists.
+        if (!themeToggle) return;
         try {
             document.documentElement.lang = savedLang;
             document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
@@ -95,7 +103,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Theme toggle click handler with debounce
     let themeTimeout;
-    themeToggle.addEventListener('click', function() {
+    if (themeToggle) themeToggle.addEventListener('click', function() {
         if (themeTimeout) {
             clearTimeout(themeTimeout);
         }
@@ -157,6 +165,14 @@ document.addEventListener('DOMContentLoaded', function() {
     function initializeLanguageToggle() {
         const languageToggle = document.getElementById('languageToggle');
         if (!languageToggle) return;
+
+        // The button offers the language you would switch TO: in the Arabic
+        // build it has to read "English", not "العربية".
+        const isArabic = (document.documentElement.lang || 'en') === 'ar';
+        const enSpan = languageToggle.querySelector('.en-text');
+        const arSpan = languageToggle.querySelector('.ar-text');
+        if (enSpan) enSpan.classList.toggle('hidden', isArabic);
+        if (arSpan) arSpan.classList.toggle('hidden', !isArabic);
 
         languageToggle.addEventListener('click', function() {
             const currentLang = document.documentElement.lang || 'en';
@@ -336,15 +352,16 @@ document.addEventListener('DOMContentLoaded', function() {
             hideError(this);
         });
     });
+    // Export functions for use in other scripts. This has to stay inside the
+    // DOMContentLoaded callback: the helpers are declared in that scope, so at
+    // the top level it threw "showToast is not defined" on every page.
+    window.AppUtils = {
+        showToast,
+        showLoading,
+        hideLoading,
+        validateEmail,
+        validatePassword,
+        showError,
+        hideError
+    };
 });
-
-// Export functions for use in other scripts
-window.AppUtils = {
-    showToast,
-    showLoading,
-    hideLoading,
-    validateEmail,
-    validatePassword,
-    showError,
-    hideError
-}; 

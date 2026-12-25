@@ -5,32 +5,32 @@
 /* CSS Custom Properties (Variables) */
 :root {
   /* Colors - Light Mode */
-  --color-primary-50: #eff6ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #60a5fa;
-  --color-primary-500: #3b82f6;
-  --color-primary-600: #2563eb;
-  --color-primary-700: #1d4ed8;
-  --color-primary-800: #1e40af;
-  --color-primary-900: #1e3a8a;
+  --color-primary-50: #eff5fb;
+  --color-primary-100: #dce9f5;
+  --color-primary-200: #bbd5ea;
+  --color-primary-300: #8fbbdb;
+  --color-primary-400: #4e93c6;
+  --color-primary-500: #1f76b4;
+  --color-primary-600: #0b5fa5;
+  --color-primary-700: #084a82;
+  --color-primary-800: #063b68;
+  --color-primary-900: #052d50;
   
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f4f7;
+  --color-gray-200: #e3e8ed;
+  --color-gray-300: #cbd3db;
+  --color-gray-400: #9aa6b2;
+  --color-gray-500: #6e7b89;
+  --color-gray-600: #5b6b7b;
+  --color-gray-700: #45525f;
+  --color-gray-800: #2c3742;
+  --color-gray-900: #16202a;
   
-  --color-success-50: #f0fdf4;
-  --color-success-500: #22c55e;
-  --color-success-600: #16a34a;
-  --color-success-700: #15803d;
+  --color-success-50: #eaf4f5;
+  --color-success-500: #0e7c86;
+  --color-success-600: #0a626a;
+  --color-success-700: #085056;
   
   --color-warning-50: #fffbeb;
   --color-warning-500: #f59e0b;
@@ -86,27 +86,27 @@
 
 /* Dark Mode Variables */
 [data-theme="dark"] {
-  --color-primary-50: #1e3a8a;
-  --color-primary-100: #1e40af;
-  --color-primary-200: #1d4ed8;
-  --color-primary-300: #2563eb;
-  --color-primary-400: #3b82f6;
-  --color-primary-500: #60a5fa;
-  --color-primary-600: #93c5fd;
-  --color-primary-700: #bfdbfe;
-  --color-primary-800: #dbeafe;
-  --color-primary-900: #eff6ff;
+  --color-primary-50: #052d50;
+  --color-primary-100: #063b68;
+  --color-primary-200: #084a82;
+  --color-primary-300: #0b5fa5;
+  --color-primary-400: #1f76b4;
+  --color-primary-500: #4e93c6;
+  --color-primary-600: #8fbbdb;
+  --color-primary-700: #bbd5ea;
+  --color-primary-800: #dce9f5;
+  --color-primary-900: #eff5fb;
   
-  --color-gray-50: #111827;
-  --color-gray-100: #1f2937;
-  --color-gray-200: #374151;
-  --color-gray-300: #4b5563;
-  --color-gray-400: #6b7280;
-  --color-gray-500: #9ca3af;
-  --color-gray-600: #d1d5db;
-  --color-gray-700: #e5e7eb;
-  --color-gray-800: #f3f4f6;
-  --color-gray-900: #f9fafb;
+  --color-gray-50: #16202a;
+  --color-gray-100: #2c3742;
+  --color-gray-200: #45525f;
+  --color-gray-300: #5b6b7b;
+  --color-gray-400: #6e7b89;
+  --color-gray-500: #9aa6b2;
+  --color-gray-600: #cbd3db;
+  --color-gray-700: #e3e8ed;
+  --color-gray-800: #f1f4f7;
+  --color-gray-900: #f8fafc;
 }
 
 /* ==========================================================================
@@ -486,7 +486,7 @@ body {
 .form-input:focus {
   outline: none;
   border-color: var(--color-primary-500);
-  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+  box-shadow: 0 0 0 3px rgb(31 118 180 / 0.1);
 }
 
 .form-input::placeholder {

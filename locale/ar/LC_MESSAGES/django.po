@@ -1720,7 +1720,7 @@ msgstr ""
 
 #: .\templates\partials\footer.html:33
 msgid "Quick Links"
-msgstr ""
+msgstr "روابط سريعة"
 
 #: .\templates\partials\footer.html:43 .\templates\partials\navbar.html:17
 msgid "Doctors"
@@ -1728,7 +1728,7 @@ msgstr "الأطباء"
 
 #: .\templates\partials\footer.html:48
 msgid "About Us"
-msgstr ""
+msgstr "من نحن"
 
 #: .\templates\partials\footer.html:53
 #, fuzzy
@@ -1738,11 +1738,11 @@ msgstr "اتصل بنا"
 
 #: .\templates\partials\footer.html:62
 msgid "Support"
-msgstr ""
+msgstr "الدعم"
 
 #: .\templates\partials\footer.html:67
 msgid "Help Center"
-msgstr ""
+msgstr "مركز المساعدة"
 
 #: .\templates\partials\footer.html:72
 msgid "Privacy Policy"
@@ -1750,25 +1750,24 @@ msgstr "سياسة الخصوصية"
 
 #: .\templates\partials\footer.html:77
 msgid "Terms of Service"
-msgstr ""
+msgstr "شروط الخدمة"
 
 #: .\templates\partials\footer.html:86
 msgid "Medical Booking System. All rights reserved."
-msgstr ""
+msgstr "نظام حجز المواعيد الطبية. جميع الحقوق محفوظة."
 
 #: .\templates\partials\navbar.html:8
 msgid "Medical Booking"
-msgstr ""
+msgstr "حجز طبي"
 
 #: .\templates\partials\navbar.html:21 .\templates\partials\navbar.html:63
 msgid "Profile"
 msgstr "الملف الشخصي"
 
 #: .\templates\partials\navbar.html:24 .\templates\partials\navbar.html:66
-#, fuzzy
 #| msgid "Medical Appointment System"
 msgid "My Appointments"
-msgstr "نظام حجز المواعيد الطبية"
+msgstr "مواعيدي"
 
 #: .\templates\partials\navbar.html:69
 msgid "Logout"
@@ -1780,7 +1779,7 @@ msgstr "تسجيل الدخول"
 
 #: .\templates\partials\navbar.html:78
 msgid "Register"
-msgstr "تسجيل جديد"
+msgstr "تسجيل حساب جديد"
 
 #: .\templates\welcome.html:4
 msgid "Welcome to MediCare"
@@ -1788,11 +1787,11 @@ msgstr ""
 
 #: .\templates\welcome.html:13
 msgid "Welcome to"
-msgstr ""
+msgstr "أهلًا بيك في"
 
 #: .\templates\welcome.html:15
 msgid "MediCare"
-msgstr ""
+msgstr "MediCare"
 
 #: .\templates\welcome.html:19
 msgid ""
@@ -1804,33 +1803,33 @@ msgstr ""
 #, fuzzy
 #| msgid "Hospitals"
 msgid "Find Hospitals"
-msgstr "المستشفيات"
+msgstr "تصفح المستشفيات"
 
 #: .\templates\welcome.html:39
 msgid "Why Choose MediCare?"
-msgstr ""
+msgstr "ليه تختار MediCare؟"
 
 #: .\templates\welcome.html:47
 #, fuzzy
 #| msgid "Doctors"
 msgid "Expert Doctors"
-msgstr "الأطباء"
+msgstr "أطباء متخصصون"
 
 #: .\templates\welcome.html:50
 msgid "Connect with qualified and experienced medical professionals."
-msgstr ""
+msgstr "تواصل مع أطباء مؤهلين وذوي خبرة."
 
 #: .\templates\welcome.html:58
 msgid "Easy Booking"
-msgstr ""
+msgstr "حجز سهل"
 
 #: .\templates\welcome.html:61
 msgid "Book appointments quickly and easily with just a few clicks."
-msgstr ""
+msgstr "احجز موعدك بسرعة وسهولة في خطوات قليلة."
 
 #: .\templates\welcome.html:69
 msgid "Secure & Private"
-msgstr ""
+msgstr "آمن وخاص"
 
 #: .\templates\welcome.html:72
 msgid ""
@@ -1993,3 +1992,374 @@ msgstr ""
 
 #~ msgid "Back to List"
 #~ msgstr "عودة للقائمة"
+
+#: templates/portal
+msgid "About"
+msgstr "نبذة"
+
+#: templates/portal
+msgid "All departments"
+msgstr "كل الأقسام"
+
+#: templates/portal
+msgid "All doctors"
+msgstr "كل الأطباء"
+
+#: templates/portal
+msgid "All hospitals"
+msgstr "كل المستشفيات"
+
+#: templates/portal
+msgid "All specialties"
+msgstr "كل التخصصات"
+
+#: templates/portal
+msgid "Any rating"
+msgstr "أي تقييم"
+
+#: templates/portal
+msgid "Bilingual hospital directory"
+msgstr "دليل مستشفيات بالعربي والإنجليزي"
+
+#: templates/portal
+msgid "Built with Django, Django REST Framework and PostgreSQL."
+msgstr "مبني بـ Django وDjango REST Framework وPostgreSQL."
+
+#: templates/portal
+msgid "Clear filters"
+msgstr "مسح الفلاتر"
+
+#: templates/portal
+msgid "Consultation"
+msgstr "سعر الكشف"
+
+#: templates/portal
+msgid "Demo data: the hospitals and doctors listed here are fictional, created to show the API and the interface."
+msgstr "بيانات تجريبية: المستشفيات والأطباء المذكورون هنا وهميون، وُضعوا لعرض الواجهة والـAPI."
+
+#: templates/portal
+msgid "Departments"
+msgstr "الأقسام"
+
+#: templates/portal
+msgid "Doctors at this hospital"
+msgstr "أطباء هذا المستشفى"
+
+#: templates/portal
+msgid "EGP"
+msgstr "ج.م"
+
+#: templates/portal
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: templates/portal
+msgid "Every page here is rendered from the same models the REST API serves."
+msgstr "كل صفحة هنا مبنية من نفس الموديلز التي يقدمها الـAPI."
+
+#: templates/portal
+msgid "Experience"
+msgstr "الخبرة"
+
+#: templates/portal
+msgid "Filter"
+msgstr "تصفية"
+
+#: templates/portal
+msgid "Find the right hospital and doctor, in Arabic or English."
+msgstr "لاقي المستشفى والطبيب المناسبين، بالعربي والإنجليزي."
+
+#: templates/portal
+msgid "Languages"
+msgstr "اللغات"
+
+#: templates/portal
+msgid "Lowest fee"
+msgstr "أقل سعر"
+
+#: templates/portal
+msgid "Medica — hospitals and doctors"
+msgstr "ميديكا — مستشفيات وأطباء"
+
+#: templates/portal
+msgid "Most experience"
+msgstr "الأكثر خبرة"
+
+#: templates/portal
+msgid "Name (A–Z)"
+msgstr "الاسم (أ–ي)"
+
+#: templates/portal
+msgid "Newest"
+msgstr "الأحدث"
+
+#: templates/portal
+msgid "No doctors are listed at this hospital yet."
+msgstr "لا يوجد أطباء مسجلون في هذا المستشفى حتى الآن."
+
+#: templates/portal
+msgid "No doctors match this search."
+msgstr "لا يوجد أطباء مطابقون للبحث."
+
+#: templates/portal
+msgid "No hospitals match this search."
+msgstr "لا توجد مستشفيات مطابقة للبحث."
+
+#: templates/portal
+msgid "Open the API"
+msgstr "افتح الـAPI"
+
+#: templates/portal
+msgid "Other doctors at this hospital"
+msgstr "أطباء آخرون في نفس المستشفى"
+
+#: templates/portal
+msgid "Phone"
+msgstr "الهاتف"
+
+#: templates/portal
+msgid "Qualifications"
+msgstr "المؤهلات"
+
+#: templates/portal
+msgid "REST API"
+msgstr "REST API"
+
+#: templates/portal
+msgid "Rating"
+msgstr "التقييم"
+
+#: templates/portal
+msgid "Same data, as JSON"
+msgstr "نفس البيانات، بصيغة JSON"
+
+#: templates/portal
+msgid "Search"
+msgstr "بحث"
+
+#: templates/portal
+msgid "Search by name or area"
+msgstr "ابحث بالاسم أو المنطقة"
+
+#: templates/portal
+msgid "Search by name or specialty"
+msgstr "ابحث بالاسم أو التخصص"
+
+#: templates/portal
+msgid "Search doctors"
+msgstr "ابحث عن طبيب"
+
+#: templates/portal
+msgid "Search hospitals"
+msgstr "ابحث عن مستشفى"
+
+#: templates/portal
+msgid "Search hospitals by name or area"
+msgstr "ابحث عن مستشفى بالاسم أو المنطقة"
+
+#: templates/portal
+msgid "Search hospitals by name or area, filter by department and rating, then open a hospital to see the doctors who work there and what a visit costs."
+msgstr "ابحث عن مستشفى بالاسم أو المنطقة، وفلتر بالقسم أو التقييم، وبعدها افتح المستشفى لتشوف الأطباء اللي فيه وسعر الكشف."
+
+#: templates/portal
+msgid "Top rated"
+msgstr "الأعلى تقييماً"
+
+#: templates/portal
+msgid "Top rated hospitals"
+msgstr "أعلى المستشفيات تقييماً"
+
+#: templates/portal
+msgid "Try another name, or clear the filters."
+msgstr "جرّب اسمًا آخر أو امسح الفلاتر."
+
+#: templates/portal
+msgid "View all"
+msgstr "عرض الكل"
+
+#: templates/portal
+msgid "Website"
+msgstr "الموقع"
+
+#: templates/portal
+msgid "doctors"
+msgstr "أطباء"
+
+#: templates/portal
+msgid "hospitals"
+msgstr "مستشفيات"
+
+#: templates/portal
+msgid "hospitals and doctors"
+msgstr "مستشفيات وأطباء"
+
+#: templates/portal
+msgid "years"
+msgstr "سنوات"
+
+#: templates/portal
+msgid "yrs"
+msgstr "سنوات"
+
+#: templates/portal
+msgid "A bilingual hospital and doctor directory built with Django and Django REST Framework."
+msgstr "دليل مستشفيات وأطباء بالعربي والإنجليزي، مبني بـ Django وDjango REST Framework."
+
+#: templates/portal
+msgid "doctor"
+msgstr "طبيب"
+
+#: templates/portal
+msgid "Built with"
+msgstr "مبني بـ"
+
+#: templates/portal
+msgid "across Egypt"
+msgstr "في مصر"
+
+#: templates/portal
+msgid "Hospital directory"
+msgstr "دليل المستشفيات"
+
+#: templates/portal
+msgid "Search by name or area, then open a hospital for its departments, doctors and what a visit costs."
+msgstr "ابحث بالاسم أو المنطقة، وافتح المستشفى لتشوف الأقسام والأطباء وسعر الكشف."
+
+#: templates/portal
+msgid "Find a doctor"
+msgstr "لاقي طبيب"
+
+#: templates/portal
+msgid "Doctors by specialty"
+msgstr "أطباء حسب التخصص"
+
+#: templates/portal
+msgid "Every doctor here lists their hospital, their experience and the consultation fee up front."
+msgstr "كل طبيب هنا مكتوب معاه مستشفاه وسنوات خبرته وسعر الكشف."
+
+#: templates/portal
+msgid "Doctors here"
+msgstr "الأطباء هنا"
+
+#: templates/portal
+msgid "Also at"
+msgstr "كمان في"
+
+#: templates/portal
+msgid "Call the hospital"
+msgstr "اتصل بالمستشفى"
+
+#: templates/portal
+msgid "Directions"
+msgstr "الاتجاهات"
+
+#: templates/portal
+msgid "Call the clinic"
+msgstr "اتصل بالعيادة"
+
+#: templates/portal
+msgid "View hospital"
+msgstr "شوف المستشفى"
+
+#: templates/portal
+msgid "results"
+msgstr "نتيجة"
+
+#: templates/portal
+msgid "result"
+msgstr "نتيجة"
+
+#: templates/portal
+msgid "hospital"
+msgstr "مستشفى"
+
+#: templates/portal
+msgid "from"
+msgstr "من"
+
+#: templates/portal
+msgid "Department"
+msgstr "القسم"
+
+#: templates/portal
+msgid "Name"
+msgstr "الاسم"
+
+#: templates/portal
+msgid "Hospital name or area"
+msgstr "اسم المستشفى أو المنطقة"
+
+#: templates/portal
+msgid "Doctor name or specialty"
+msgstr "اسم الطبيب أو التخصص"
+
+#: templates/portal
+msgid "Sort by"
+msgstr "ترتيب حسب"
+
+#: templates/portal
+msgid "Browse hospitals"
+msgstr "تصفح المستشفيات"
+
+#: templates/portal
+msgid "Browse hospitals instead"
+msgstr "تصفح المستشفيات بدلًا من ذلك"
+
+#: templates/portal
+msgid "Username"
+msgstr "اسم المستخدم"
+
+#: templates/portal
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: templates/portal
+msgid "This part of the product is not built in this repository. The directory - hospitals, departments and doctors - is what the demo covers."
+msgstr "الجزء ده من المنتج مش مبني في المستودع. الديمو بيغطي الدليل: المستشفيات والأقسام والأطباء."
+
+#: templates/portal
+msgid "Accounts and booking are not part of this repository. Everything in the directory is public."
+msgstr "الحسابات والحجز مش جزء من المستودع. كل حاجة في الدليل متاحة للجميع."
+
+#: templates/portal
+msgid "Edit profile"
+msgstr "تعديل الملف"
+
+#: templates/portal
+msgid "Medical files"
+msgstr "الملفات الطبية"
+
+#: templates/portal
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: templates/portal
+msgid "Email settings"
+msgstr "إعدادات البريد"
+
+#: templates/portal
+msgid "Payment history"
+msgstr "سجل المدفوعات"
+
+#: templates/portal
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: templates/portal
+msgid "Registration"
+msgstr "التسجيل"
+
+#: templates
+msgid "Your trusted platform for booking medical appointments with the best hospitals and doctors."
+msgstr "منصتك الموثوقة لحجز المواعيد الطبية مع أفضل المستشفيات والأطباء."
+
+#: templates
+msgid "Your trusted platform for booking medical appointments with the best doctors and hospitals."
+msgstr "منصتك الموثوقة لحجز المواعيد الطبية مع أفضل الأطباء والمستشفيات."
+
+#: templates
+msgid "Your health information is protected with the highest security standards."
+msgstr "بياناتك الصحية محمية بأعلى معايير الأمان."
+
+msgid "Payment History"
+msgstr "سجل المدفوعات"

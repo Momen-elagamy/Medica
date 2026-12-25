@@ -23,24 +23,9 @@
                 <a href="{% url 'users:profile' %}" class="nav-link" aria-label="Profile">
                     {% trans "Profile" %}
                 </a>
-                <a href="{% url 'doctors:my_appointments' %}" class="nav-link" aria-label="My Appointments">
-                    {% trans "My Appointments" %}
-                </a>
-                <a href="{% url 'payments:payment_history' %}" class="nav-link" aria-label="Payment History">
-                    {% trans "Payment History" %}
-                </a>
-                <a href="{% url 'notifications:notification_list' %}" class="nav-link" aria-label="Notifications">
-                    {% trans "Notifications" %}
-                </a>
-                <a href="{% url 'users:medical_files' %}" class="nav-link" aria-label="Medical Files">
-                    {% trans "Medical Files" %}
-                </a>
-                <a href="{% url 'users:settings' %}" class="nav-link" aria-label="Settings">
-                    {% trans "Settings" %}
-                </a>
-                <a href="{% url 'users:support_tickets' %}" class="nav-link" aria-label="Support">
-                    {% trans "Support" %}
-                </a>
+                <!-- Notifications, Medical Files, Settings and Support live in the
+                     account menu: eight labels in the bar wrapped every second one
+                     onto two lines at 1280 and pushed the row edge to edge -->
                 {% endif %}
             </div>
 
@@ -130,7 +115,26 @@
                     {% trans "Register" %}
                 </a>
                 {% endif %}
+
+                <!-- Phone menu: below 431px the nav links above are hidden, so
+                     this button is the only way to reach them -->
+                <button id="navToggle" class="nav-burger" type="button"
+                        aria-label="{% trans 'Menu' %}" aria-controls="navDrawer" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
+    </div>
+
+    <div id="navDrawer" class="nav-drawer" hidden>
+        <a class="nav-drawer-link" href="{% url 'hospitals:hospital_list' %}">{% trans "Hospitals" %}</a>
+        <a class="nav-drawer-link" href="{% url 'doctors:doctor_list' %}">{% trans "Doctors" %}</a>
+        {% if user.is_authenticated %}
+        <a class="nav-drawer-link" href="{% url 'users:profile' %}">{% trans "Profile" %}</a>
+        <a class="nav-drawer-link nav-drawer-link--quiet" href="{% url 'account_logout' %}">{% trans "Logout" %}</a>
+        {% else %}
+        <a class="nav-drawer-link" href="{% url 'authentication:login' %}">{% trans "Login" %}</a>
+        <a class="nav-drawer-link nav-drawer-link--primary" href="{% url 'account_signup' %}">{% trans "Register" %}</a>
+        {% endif %}
     </div>
 </nav> 

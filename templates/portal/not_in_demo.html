@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{{ title }} — Medica{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 py-10">
+  {% include 'partials/components/alert.html' with type="info" message=title %}
+  <h1 class="medica-display mt-6">{{ title }}</h1>
+  <p class="medica-lede mt-3">{% trans "This part of the product is not built in this repository. The directory - hospitals, departments and doctors - is what the demo covers." %}</p>
+  <a href="{% url 'hospitals:hospital_list' %}" class="btn btn-primary mt-6 inline-flex">{% trans "Browse hospitals" %}</a>
+</div>
+{% endblock %}

@@ -1,10 +1,62 @@
 # Medica
 
-> **Live demo:** <https://medica-demo-roan.vercel.app>
-
 Work in progress: a multilingual (English and Arabic) medical appointment booking system built with Django.
 
-> **Repository status:** this repository does not contain the runnable Django project. There is no `manage.py`, settings module or models. The `doctor_booking_system/` entry is an empty submodule pointer, so the main project source was not pushed here. Because of that, none of the features below can be verified from this repository, and the project cannot be run or tested from it.
+> **Repository status:** the Django project scaffolding that was missing is now
+> in this repository: `manage.py`, `doctor_booking_system/` (settings, URLs, WSGI
+> and ASGI entry points), the `hospitals` and `doctors` models with their
+> migrations, admin registrations, the server-rendered pages under
+> `templates/portal/`, and a `seed_demo` management command that fills the
+> database with the demo dataset. The original API code in `api/` is unchanged.
+
+## Running it
+
+```bash
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+export SECRET_KEY=dev-only-change-me     # Windows: set SECRET_KEY=dev-only-change-me
+python manage.py migrate
+python manage.py seed_demo        # 8 hospitals, 25 doctors, 10 departments
+python manage.py runserver
+```
+
+Then open <http://127.0.0.1:8000/> for the site and <http://127.0.0.1:8000/api/>
+for the API. The site is bilingual: the EN / ع switch in the header posts to
+Django's `set_language` view, and every model field has an Arabic counterpart.
+
+Database: SQLite by default. Set `DATABASE_URL` (or `DB_NAME`, `DB_USER`,
+`DB_PASSWORD`, `DB_HOST`, `DB_PORT`) to run on PostgreSQL; the demo deployment
+uses a hosted PostgreSQL instance.
+
+`SECRET_KEY` is read from the environment in every environment, so the export
+above is required before any `manage.py` command; `development.py` adds
+`DEBUG=True` and relaxed hosts on top of it.
+
+Settings live in `doctor_booking_system/settings/`: `base.py` (shared),
+`development.py` (the default for `manage.py`) and `production.py` (reads
+`SECRET_KEY`, `ALLOWED_HOSTS`, `DATABASE_URL`, `CSRF_TRUSTED_ORIGINS` from the
+environment).
+
+## API
+
+| Endpoint | What it does |
+|---|---|
+| `GET /api/hospitals/` | list; `?search=`, `?departments=`, `?rating=`, `?ordering=name\|rating\|created_at` |
+| `GET /api/hospitals/<id>/` | detail, with its doctors nested |
+| `GET /api/hospitals/<id>/doctors/` | doctors of one hospital |
+| `GET /api/hospitals/top_rated/` | hospitals rated 4.0 and above |
+| `GET /api/doctors/` | list; `?search=`, `?hospital=`, `?departments=`, `?experience_years=`, `?consultation_fee=`, `?ordering=` |
+| `GET /api/doctors/<id>/` | detail, with biography and languages |
+| `GET /api/doctors/specialists/?specialization=cardio` | filter by specialization |
+| `GET /api/doctors/top_rated/` | doctors rated 4.0 and above |
+| `GET /api/departments/` and `/api/departments/<id>/doctors/` | departments and their doctors |
+| `GET /api/docs/` | DRF's browsable API documentation |
+
+## Deployment
+
+`deploy.sh` collects static files and deploys the directory to Vercel, where
+`api/index.py` exposes the WSGI app and `vercel.json` rewrites every request to
+it. The Docker path in `Dockerfile` and `docker-compose.prod.yml` is unchanged.
 
 ## What this repository contains
 

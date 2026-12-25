@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load i18n portal_tags %}
+
+{% block title %}{{ hospital|loc:"name" }} — Medica{% endblock %}
+
+{% block content %}
+<section class="medica-hero">
+  <div class="max-w-3xl mx-auto px-4 pt-5 pb-6">
+    <a href="{% url 'hospitals:hospital_list' %}" class="medica-meta inline-flex items-center gap-1.5 hover:text-gray-900">
+      <svg viewBox="0 0 20 20" class="h-4 w-4 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 5l-5 5 5 5"/></svg>
+      {% trans "All hospitals" %}
+    </a>
+
+    <div class="mt-4 flex items-start gap-4">
+      <span class="medica-mono !h-14 !w-14 !text-lg" aria-hidden="true">{{ hospital|loc:"name"|initials }}</span>
+      <div class="min-w-0">
+        <h1 class="medica-display !text-[1.6rem] sm:!text-4xl">{{ hospital|loc:"name" }}</h1>
+        <p class="medica-meta mt-1">{{ hospital|loc:"address" }}</p>
+        <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+          <span class="medica-stars">★ {{ hospital.rating|floatformat:1 }}</span>
+          <span class="text-gray-400" aria-hidden="true">·</span>
+          <span class="text-gray-600">{{ doctors|length }} {% if doctors|length == 1 %}{% trans "doctor" %}{% else %}{% trans "doctors" %}{% endif %}</span>
+          {% if min_fee %}<span class="text-gray-400" aria-hidden="true">·</span>
+          <span class="text-gray-600">{% trans "from" %} <span class="medica-fee text-gray-900">{{ min_fee|money }} {% trans "EGP" %}</span></span>{% endif %}
+        </p>
+      </div>
+    </div>
+
+    {% if hospital|loc:"description" %}
+      <p class="medica-lede mt-5">{{ hospital|loc:"description" }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<div class="max-w-3xl mx-auto px-4">
+  <dl class="medica-facts mt-1" data-reveal>
+    <div class="medica-fact">
+      <dt>{% trans "Phone" %}</dt>
+      <dd><a href="tel:{{ hospital.phone }}" dir="ltr" class="text-primary-700 hover:underline">{{ hospital.phone }}</a></dd>
+    </div>
+    {% if hospital.email %}
+    <div class="medica-fact">
+      <dt>{% trans "Email" %}</dt>
+      <dd><a href="mailto:{{ hospital.email }}" dir="ltr" class="text-primary-700 hover:underline break-all">{{ hospital.email }}</a></dd>
+    </div>
+    {% endif %}
+  </dl>
+
+  {% if hospital.departments.all %}
+  <section class="mt-8" data-reveal>
+    <h2 class="medica-h2">{% trans "Departments" %}</h2>
+    <div class="medica-rail mt-3">
+      {% for department in hospital.departments.all %}
+        <a href="{% url 'hospitals:hospital_list' %}?department={{ department.pk }}" class="medica-chip">{{ department|loc:"name" }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="mt-8" data-reveal>
+    <div class="flex items-end justify-between gap-3">
+      <h2 class="medica-h2">{% trans "Doctors here" %}</h2>
+      <span class="medica-meta">{{ doctors|length }}</span>
+    </div>
+    {% if doctors %}
+      <div class="medica-list mt-2">
+        {% for doctor in doctors %}
+          <a href="{% url 'doctors:doctor_detail' doctor.pk %}" class="medica-row">
+            <span class="medica-mono medica-mono--round" aria-hidden="true">{{ doctor|loc:"name"|initials }}</span>
+            <span class="min-w-0 flex-1">
+              <span class="medica-row-title block">{{ doctor|loc:"name" }}</span>
+              <span class="medica-row-sub block">{{ doctor|loc:"specialization" }}</span>
+              <span class="medica-row-sub block">{{ doctor.experience_years }} {% trans "years" %} · ★ {{ doctor.rating|floatformat:1 }}</span>
+            </span>
+            <span class="shrink-0 text-end">
+              <span class="medica-fee block text-sm">{{ doctor.consultation_fee|money }}</span>
+              <span class="text-xs text-gray-500">{% trans "EGP" %}</span>
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="medica-meta mt-3">{% trans "No doctors are listed at this hospital yet." %}</p>
+    {% endif %}
+  </section>
+  <div class="h-6"></div>
+</div>
+
+<div class="medica-actionbar mt-6">
+  <div class="max-w-3xl mx-auto px-4 flex gap-2">
+    <a href="tel:{{ hospital.phone }}" class="btn btn-primary flex-1">{% trans "Call the hospital" %}</a>
+    <a href="https://maps.google.com/?q={{ hospital|loc:'address'|urlencode }}" target="_blank" rel="noopener" class="btn btn-outline flex-1">{% trans "Directions" %}</a>
+  </div>
+</div>
+{% endblock %}

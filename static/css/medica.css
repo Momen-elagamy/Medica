@@ -1,0 +1,555 @@
+/* ==========================================================================
+   Medica — design layer on top of the project's own components.
+   Palette: white page, off-white #F6F8FA surface, hairline #E3E8ED,
+   deep medical blue #0B5FA5 (hover #084A82), charcoal #16202A,
+   muted #5B6B7B, quiet teal #0E7C86 for status only.
+   No gradients, no glow, no violet. Thin rules, white data cards.
+   ========================================================================== */
+
+:root {
+  --medica-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --medica-fast: 140ms;
+  --medica-mid: 260ms;
+
+  --medica-page: #ffffff;
+  --medica-surface: #f6f8fa;
+  --medica-card: #ffffff;
+  --medica-hairline: #e3e8ed;
+  --medica-hairline-strong: #cbd3db;
+
+  --medica-ink: #16202a;
+  --medica-muted: #5b6b7b;
+  --medica-primary: #0b5fa5;
+  --medica-primary-hover: #084a82;
+  --medica-primary-deep: #063b68;
+  --medica-tint: #eaf1f8;
+  --medica-teal: #0e7c86;
+
+  --medica-shadow: 0 1px 2px rgba(22, 32, 42, 0.04);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--medica-page);
+  color: var(--medica-ink);
+  font-feature-settings: "cv11", "ss01";
+  animation: medica-page-in var(--medica-mid) var(--medica-ease) both;
+}
+
+@keyframes medica-page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- Arabic: comfortable reading at phone width ---------- */
+html[dir="rtl"] body,
+html[lang="ar"] body {
+  font-family: "Noto Kufi Arabic", Inter, system-ui, sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .medica-display,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2 { line-height: 1.5; letter-spacing: 0; }
+html[dir="rtl"] .medica-meta { letter-spacing: 0; }
+html[dir="rtl"] .medica-eyebrow { letter-spacing: 0; }
+
+/* ---------- type scale: restrained, one step per level ---------- */
+.medica-display {
+  font-size: clamp(1.75rem, 5.4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  font-weight: 600;
+  color: var(--medica-ink);
+}
+.medica-h2 {
+  font-size: clamp(1.0625rem, 3.2vw, 1.25rem);
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+  font-weight: 600;
+  color: var(--medica-ink);
+}
+.medica-eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--medica-muted);
+}
+.medica-lede {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--medica-muted);
+}
+.medica-meta {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--medica-muted);
+}
+.medica-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--medica-teal);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.medica-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--medica-teal);
+}
+
+/* ---------- buttons: one blue, one outline ---------- */
+.btn { min-height: 44px; border-radius: 8px; }
+.btn-sm { min-height: 40px; }
+.btn:focus { outline: 2px solid var(--medica-primary); outline-offset: 2px; }
+
+.btn-primary {
+  background-color: var(--medica-primary);
+  border-color: var(--medica-primary);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--medica-primary-hover);
+  border-color: var(--medica-primary-hover);
+}
+.btn-outline {
+  background: #fff;
+  border: 1px solid var(--medica-hairline-strong);
+  color: var(--medica-ink);
+}
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--medica-primary);
+  color: var(--medica-primary);
+  background: #fff;
+}
+
+.medica-btn-primary {
+  background: var(--medica-primary);
+  color: #fff;
+  border: 1px solid var(--medica-primary);
+  transition: background var(--medica-fast) var(--medica-ease),
+              transform var(--medica-fast) var(--medica-ease);
+}
+.medica-btn-primary:hover { background: var(--medica-primary-hover); }
+.medica-btn-primary:active { transform: translateY(1px); }
+.medica-btn-quiet {
+  background: #fff;
+  color: var(--medica-ink);
+  border: 1px solid var(--medica-hairline-strong);
+  transition: border-color var(--medica-fast) var(--medica-ease),
+              color var(--medica-fast) var(--medica-ease);
+}
+.medica-btn-quiet:hover { border-color: var(--medica-primary); color: var(--medica-primary); }
+
+/* ---------- white cards on the off-white surface ---------- */
+.medica-feature-card {
+  background: var(--medica-card);
+  border: 1px solid var(--medica-hairline);
+  border-radius: 12px;
+  box-shadow: var(--medica-shadow);
+  transition: border-color var(--medica-fast) var(--medica-ease);
+}
+.medica-feature-card:hover { border-color: var(--medica-hairline-strong); }
+
+/* ---------- search band ---------- */
+.medica-search {
+  background: var(--medica-surface);
+  border-bottom: 1px solid var(--medica-hairline);
+}
+.medica-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--medica-hairline-strong);
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color var(--medica-fast) var(--medica-ease),
+              box-shadow var(--medica-fast) var(--medica-ease);
+}
+.medica-field:focus-within {
+  border-color: var(--medica-primary);
+  box-shadow: 0 0 0 3px rgba(11, 95, 165, 0.1);
+}
+.medica-field input,
+.medica-field select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0;
+  font-size: 1rem; /* 16px keeps iOS from zooming on focus */
+}
+.medica-field select { padding-inline-end: 0.25rem; }
+
+/* ---------- horizontal filter rail ---------- */
+.medica-rail {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 0.25rem;
+}
+.medica-rail::-webkit-scrollbar { display: none; }
+.medica-rail > * { scroll-snap-align: start; flex: 0 0 auto; }
+
+.medica-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--medica-hairline);
+  background: #fff;
+  color: #45525f;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--medica-fast) var(--medica-ease),
+              border-color var(--medica-fast) var(--medica-ease),
+              color var(--medica-fast) var(--medica-ease),
+              transform var(--medica-fast) var(--medica-ease);
+}
+.medica-chip:hover { border-color: var(--medica-primary); color: var(--medica-primary); }
+.medica-chip:active { transform: scale(0.98); }
+.medica-chip.is-active {
+  background: var(--medica-primary);
+  border-color: var(--medica-primary);
+  color: #fff;
+}
+
+/* ---------- directory rows: one white card, thin rules ---------- */
+.medica-list {
+  background: var(--medica-card);
+  border: 1px solid var(--medica-hairline);
+  border-radius: 12px;
+  box-shadow: var(--medica-shadow);
+  overflow: hidden;
+}
+.medica-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.9375rem 1rem;
+  border-bottom: 1px solid var(--medica-hairline);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--medica-fast) var(--medica-ease);
+}
+.medica-row:last-child { border-bottom: 0; }
+.medica-row:hover { background: var(--medica-surface); }
+.medica-row:active { background: #eef1f5; }
+.medica-row:focus-visible {
+  outline: 2px solid var(--medica-primary);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+.medica-mono {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: var(--medica-tint);
+  color: var(--medica-primary);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.medica-mono--round { border-radius: 8px; background: var(--medica-tint); color: var(--medica-primary); }
+
+/* doctor portraits: clean rectangle, small radius */
+.medica-photo {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 64px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--medica-surface);
+  border: 1px solid var(--medica-hairline);
+}
+.medica-photo--lg {
+  width: 88px;
+  height: 100px;
+  border-radius: 10px;
+}
+
+.medica-row-title {
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--medica-ink);
+}
+.medica-row-sub { font-size: 0.8125rem; color: var(--medica-muted); line-height: 1.45; }
+.medica-fee { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--medica-ink); }
+.medica-stars { color: var(--medica-primary); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* ---------- detail pages ---------- */
+.medica-hero {
+  background: var(--medica-page);
+  border-bottom: 1px solid var(--medica-hairline);
+}
+.medica-facts {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--medica-hairline);
+}
+.medica-fact {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--medica-hairline);
+  font-size: 0.875rem;
+}
+.medica-fact dt { color: var(--medica-muted); }
+.medica-fact dd { font-weight: 500; text-align: end; color: var(--medica-ink); }
+
+.medica-actionbar {
+  position: static;
+  padding: 0.75rem 0 calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--medica-surface);
+  border-top: 1px solid var(--medica-hairline);
+}
+.medica-actionbar .btn { min-height: 48px; }
+
+/* ---------- motion ---------- */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 400ms var(--medica-ease), transform 400ms var(--medica-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  body { animation: none; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+@media (max-width: 640px) {
+  .medica-container { padding-inline: 1rem; }
+  .medica-row { padding-block: 1rem; }
+}
+
+/* ---------- his navbar, at phone width ---------- */
+.nav-brand { white-space: nowrap; font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.nav-container { gap: 0.5rem; }
+@media (max-width: 420px) {
+  .nav-container { flex-wrap: nowrap; }
+  .nav .btn-sm { padding-inline: 0.6rem; }
+}
+/* one line per row in the directory lists */
+.medica-row-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* his navbar holds five controls; at phone width they need to be tighter
+   rather than pushing the page 5px wider than the screen */
+@media (max-width: 430px) {
+  .nav .flex.items-center.gap-4 { gap: 0.375rem; }
+  .nav .btn { padding-inline: 0.55rem; font-size: 0.8125rem; }
+  .nav-brand { font-size: 0.875rem; }
+  .nav-container { padding-inline: 0.75rem; }
+}
+
+/* ---------- his landing page: tighten the rhythm, keep the structure ---------- */
+main > div.min-h-screen > section:first-of-type { padding-block: 3rem 2rem; }
+main > div.min-h-screen > section:nth-of-type(2) { padding-block: 2.5rem 3.5rem; }
+main > div.min-h-screen > section:first-of-type h1 { letter-spacing: -0.026em; }
+main > div.min-h-screen > section:first-of-type .flex.flex-col a { min-height: 52px; }
+
+/* the two actions sit side by side from the small breakpoint up */
+@media (min-width: 640px) {
+  main > div.min-h-screen > section:first-of-type .flex.flex-col {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+  main > div.min-h-screen > section:first-of-type .flex.flex-col > a { flex: 0 0 auto; }
+}
+
+/* the skip link in base.html is positioned with physical left-4, which lands
+   outside the viewport once the page is right-to-left */
+html[dir="rtl"] a.sr-only,
+html[dir="rtl"] a.sr-only:focus {
+  left: auto;
+  right: 1rem;
+}
+
+/* at phone width the header keeps the brand and the two toggles; the account
+   links are not part of this demo (there are no accounts) and were forcing the
+   page wider than the screen in Arabic, where the labels are longer */
+@media (max-width: 640px) {
+  .nav .flex.items-center.gap-4 > a.btn,
+  .nav .flex.items-center.gap-4 > a.nav-link { display: none; }
+}
+
+/* the search button keeps its label readable in both languages */
+.medica-search form .btn-primary { min-width: 5.25rem; }
+
+/* icon spacing flips with the text direction (his icon markup uses mr-2) */
+html[dir="rtl"] .fas, html[dir="rtl"] .fa-solid, html[dir="rtl"] .far {
+  margin-right: 0 !important;
+  margin-left: 0.5rem;
+}
+main > div.min-h-screen > section:nth-of-type(2) { background: var(--medica-surface); border-top: 1px solid var(--medica-hairline); }
+.medica-tile { display: flex; align-items: center; justify-content: center; background: var(--medica-primary); color: #fff; border-radius: 10px; }
+
+/* ---------- phone menu: below 431px the nav links are hidden ---------- */
+.nav-burger {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--medica-hairline-strong);
+  background: #fff;
+}
+.nav-burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--medica-ink);
+}
+.nav-drawer {
+  border-top: 1px solid var(--medica-hairline);
+  background: #fff;
+  padding: 0.5rem 1rem 0.875rem;
+  display: grid;
+  gap: 2px;
+}
+.nav-drawer[hidden] { display: none; }
+.nav-drawer-link {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 0.625rem;
+  border-radius: 8px;
+  color: var(--medica-ink);
+  font-weight: 500;
+}
+.nav-drawer-link:hover { background: var(--medica-surface); }
+.nav-drawer-link--primary {
+  background: var(--medica-primary);
+  color: #fff;
+  justify-content: center;
+  margin-top: 6px;
+}
+.nav-drawer-link--quiet { color: var(--medica-muted); }
+/* his .mobile-hidden hides the link row below 641px, so the burger has to
+   cover that whole range; gating it at 430 left 431-640 with no navigation */
+@media (max-width: 640px) { .nav-burger { display: inline-flex; } }
+@media (min-width: 641px) { .nav-drawer { display: none !important; } }
+
+/* ---------- dark mode: same blue, inverted surfaces ---------- */
+html.dark body { background: #0e1620; color: #e8eef6; }
+html.dark .nav,
+html.dark .medica-search,
+html.dark .medica-hero,
+html.dark .nav-drawer { background: #111d29; border-color: #22303f; }
+html.dark .nav-brand,
+html.dark .nav-link,
+html.dark .nav-drawer-link,
+html.dark .medica-display,
+html.dark .medica-h2,
+html.dark .medica-row-title,
+html.dark .medica-fact dd,
+html.dark .medica-fee { color: #e8eef6; }
+html.dark .nav-burger { background: #111d29; border-color: #2b3b4c; }
+html.dark .nav-burger span { background: #e8eef6; }
+html.dark .medica-lede,
+html.dark .medica-meta,
+html.dark .medica-eyebrow,
+html.dark .medica-row-sub,
+html.dark .medica-fact dt { color: #9fb0c2; }
+html.dark .medica-list,
+html.dark .medica-feature-card { background: #111d29; border-color: #22303f; }
+html.dark .medica-row { border-color: #22303f; }
+html.dark .medica-row:hover { background: #16232f; }
+html.dark .medica-field,
+html.dark .medica-chip,
+html.dark .btn-outline { background: #111d29; border-color: #2b3b4c; color: #e8eef6; }
+html.dark .medica-mono { background: #1b2a38; color: #cfe0f2; }
+html.dark .medica-actionbar { background: #0b141d; border-color: #22303f; }
+html.dark .medica-btn-quiet { background: transparent; color: #e8eef6; border-color: #2b3b4c; }
+html.dark footer { background: #0b141d !important; border-color: #22303f !important; }
+html.dark footer h3,
+html.dark footer .text-gray-900 { color: #e8eef6 !important; }
+html.dark footer a,
+html.dark footer p,
+html.dark footer .text-gray-600,
+html.dark footer .text-gray-400 { color: #9fb0c2 !important; }
+
+/* at phone width the signed-in user menu is in the drawer as well; leaving the
+   email button in the header pushed the menu button off the screen */
+@media (max-width: 640px) {
+  .nav .flex.items-center.gap-4 > .relative { display: none; }
+}
+
+/* dark mode: the landing feature band kept its light surface, which left the
+   section heading white on near-white */
+html.dark main > div.min-h-screen > section:nth-of-type(2) {
+  background: #0b141d;
+  border-top-color: #22303f;
+}
+html.dark main > div.min-h-screen > section:nth-of-type(2) h2 { color: #e8eef6; }
+html.dark .medica-feature-card h3 { color: #e8eef6; }
+html.dark .medica-feature-card p { color: #9fb0c2; }
+html.dark .text-primary-700,
+html.dark .text-medical-blue { color: #6fb0e6; }
+
+/* ---------- his navbar, signed in, at desktop width ----------
+   the signed-in bar carried eight labels plus three controls, so every second
+   label wrapped onto two lines and the row ran edge to edge. The secondary
+   items now live in the account menu (they were already there), and the bar
+   keeps one line with even spacing. */
+@media (min-width: 431px) {
+  .nav-container {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1.75rem;
+  }
+  .nav-menu {
+    flex-wrap: nowrap;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .nav-menu .nav-link { white-space: nowrap; }
+  .nav-brand { flex: 0 0 auto; }
+  .nav .flex.items-center.gap-4 {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    gap: 0.5rem;
+  }
+  .nav .container { padding-inline: 1.5rem; }
+  #userMenuButton { white-space: nowrap; }
+  #userMenuButton > span {
+    display: inline-block;
+    max-width: 10.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+  #userMenu { min-width: 14rem; }
+}

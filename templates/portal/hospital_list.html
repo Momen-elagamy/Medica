@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load i18n portal_tags %}
+
+{% block title %}{% trans "Hospitals" %} — Medica{% endblock %}
+
+{% block content %}
+<section class="medica-search">
+  <div class="max-w-5xl mx-auto px-4 pt-6 pb-4">
+    <p class="medica-eyebrow">{% trans "Hospital directory" %}</p>
+    <h1 class="medica-display mt-2">{{ result_count }} {% if result_count == 1 %}{% trans "hospital" %}{% else %}{% trans "hospitals" %}{% endif %} {% trans "across Egypt" %}</h1>
+    <p class="medica-lede mt-2 max-w-xl">{% trans "Search by name or area, then open a hospital for its departments, doctors and what a visit costs." %}</p>
+
+    <form method="get" action="{% url 'hospitals:hospital_list' %}" class="mt-5 space-y-2" role="search">
+      <label class="medica-field">
+        <svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+        <input type="search" name="q" value="{{ filters.q }}" placeholder="{% trans 'Hospital name or area' %}" aria-label="{% trans 'Search hospitals' %}" enterkeyhint="search">
+      </label>
+      <div class="flex gap-2">
+        <label class="medica-field flex-1">
+          <span class="sr-only">{% trans "Department" %}</span>
+          <select name="department">
+            <option value="">{% trans "All departments" %}</option>
+            {% for department in search_departments %}
+              <option value="{{ department.pk }}" {% if filters.department == department.pk|stringformat:"s" %}selected{% endif %}>{{ department|loc:"name" }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary px-5 shrink-0 whitespace-nowrap">{% trans "Search" %}</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<div class="max-w-5xl mx-auto px-4">
+  <div class="medica-rail py-3">
+    {% for chip in department_chips %}
+      <a href="{{ chip.url }}" class="medica-chip{% if chip.active %} is-active{% endif %}">
+        {% if chip.label %}{{ chip.label|loc:"name" }}{% else %}{% trans "All departments" %}{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="flex items-center justify-between gap-3 pb-2">
+    <p class="medica-meta">{{ result_count }} {% if result_count == 1 %}{% trans "result" %}{% else %}{% trans "results" %}{% endif %}</p>
+    <form method="get" action="{% url 'hospitals:hospital_list' %}" class="flex items-center gap-2">
+      {% if filters.q %}<input type="hidden" name="q" value="{{ filters.q }}">{% endif %}
+      {% if filters.department %}<input type="hidden" name="department" value="{{ filters.department }}">{% endif %}
+      <label class="medica-meta flex items-center gap-1.5">
+        <span class="sr-only">{% trans "Sort by" %}</span>
+        <select name="sort" onchange="this.form.submit()" class="bg-transparent text-sm font-medium text-gray-700 border-0 outline-none py-2">
+          <option value="rating" {% if filters.sort == "rating" %}selected{% endif %}>{% trans "Top rated" %}</option>
+          <option value="name" {% if filters.sort == "name" %}selected{% endif %}>{% trans "Name" %}</option>
+          <option value="newest" {% if filters.sort == "newest" %}selected{% endif %}>{% trans "Newest" %}</option>
+        </select>
+      </label>
+    </form>
+  </div>
+
+  {% if hospitals %}
+    <div class="medica-list">
+      {% for hospital in hospitals %}
+        <a href="{% url 'hospitals:hospital_detail' hospital.pk %}" class="medica-row">
+          <span class="medica-mono" aria-hidden="true">{{ hospital|loc:"name"|initials }}</span>
+          <span class="min-w-0 flex-1">
+            <span class="medica-row-title block">{{ hospital|loc:"name" }}</span>
+            <span class="medica-row-sub block">{{ hospital|loc:"address" }}</span>
+            <span class="medica-row-sub block">
+              {{ hospital.doctor_count }} {% if hospital.doctor_count == 1 %}{% trans "doctor" %}{% else %}{% trans "doctors" %}{% endif %}
+              {% if hospital.departments.all %}· {{ hospital.departments.all|loc_join:", " }}{% endif %}
+            </span>
+          </span>
+          <span class="shrink-0 text-end">
+            <span class="medica-stars block text-sm">★ {{ hospital.rating|floatformat:1 }}</span>
+            {% if hospital.min_fee %}<span class="medica-fee block text-sm text-gray-700">{{ hospital.min_fee|money }} <span class="text-xs font-normal text-gray-500">{% trans "EGP" %}</span></span>{% endif %}
+          </span>
+          <svg viewBox="0 0 20 20" class="h-4 w-4 shrink-0 text-gray-300 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 5l5 5-5 5"/></svg>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="py-10 text-center">
+      <p class="medica-h2">{% trans "No hospitals match this search." %}</p>
+      <p class="medica-meta mt-2">{% trans "Try another name, or clear the filters." %}</p>
+      <a href="{% url 'hospitals:hospital_list' %}" class="btn btn-outline mt-5 inline-flex">{% trans "Clear filters" %}</a>
+    </div>
+  {% endif %}
+  <div class="h-10"></div>
+</div>
+{% endblock %}

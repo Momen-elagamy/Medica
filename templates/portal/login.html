@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block title %}{% trans "Login" %} — Medica{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto px-4 py-12">
+  <h1 class="medica-display">{% trans "Login" %}</h1>
+  <p class="medica-lede mt-2">{% trans "Accounts and booking are not part of this repository. Everything in the directory is public." %}</p>
+  <form method="post" class="mt-6 space-y-3">
+    {% csrf_token %}
+    <div class="medica-field"><input type="text" name="username" placeholder="{% trans 'Username' %}" aria-label="{% trans 'Username' %}" autocomplete="username"></div>
+    <div class="medica-field"><input type="password" name="password" placeholder="{% trans 'Password' %}" aria-label="{% trans 'Password' %}" autocomplete="current-password"></div>
+    <button type="submit" class="btn btn-primary w-full">{% trans "Login" %}</button>
+  </form>
+  <a href="{% url 'hospitals:hospital_list' %}" class="medica-meta mt-5 inline-block hover:text-gray-900">{% trans "Browse hospitals instead" %} →</a>
+</div>
+{% endblock %}

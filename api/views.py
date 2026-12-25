@@ -2,7 +2,7 @@ from rest_framework import viewsets, filters, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
-from django_filters.rest_framework import DjangoFilterBackend
+from doctor_booking_system.filters import SchemaTolerantFilterBackend
 from hospitals.models import Hospital, Department
 from doctors.models import Doctor
 from .serializers import (
@@ -16,7 +16,7 @@ class HospitalViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Hospital.objects.all()
     serializer_class = HospitalSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
-    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
+    filter_backends = [SchemaTolerantFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_fields = ['rating', 'departments']
     search_fields = ['name', 'name_ar', 'description', 'description_ar', 'address', 'address_ar']
     ordering_fields = ['name', 'rating', 'created_at']
@@ -47,7 +47,7 @@ class DoctorViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Doctor.objects.all()
     serializer_class = DoctorSerializer
     permission_classes = [IsAuthenticatedOrReadOnly]
-    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
+    filter_backends = [SchemaTolerantFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_fields = ['hospital', 'departments', 'experience_years', 'consultation_fee']
     search_fields = ['name', 'name_ar', 'specialization', 'specialization_ar']
     ordering_fields = ['name', 'rating', 'experience_years', 'consultation_fee']
