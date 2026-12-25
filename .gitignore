@@ -226,3 +226,7 @@ htmlcov/
 # Local development
 local/
 dev/ 
+# Windows virtualenv and Visual Studio files (committed by mistake, removed in b651b28)
+Scripts/
+pyvenv.cfg
+.vs/
